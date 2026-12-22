@@ -472,6 +472,8 @@
   .speak-btn:hover { background: rgba(0,229,200,0.1); color: var(--teal); border-color: rgba(0,229,200,0.4); }
   .speak-btn.playing { color: var(--amber); border-color: rgba(255,179,71,0.4); background: rgba(255,179,71,0.06); }
   .speak-btn.loading { opacity: 0.5; cursor: not-allowed; }
+  .jeva-frame { display: block; width: 100%; height: 560px; border: 1px solid rgba(0,229,200,0.2); border-radius: 24px; background: #0d1017; }
+  .try-list { margin: 0 0 24px 18px; color: var(--white); font-size: 15px; line-height: 1.9; }
   .demo-disclaimer {
     font-size: 11px; color: rgba(240,242,245,0.25);
     margin-top: 14px; line-height: 1.6; letter-spacing: 0.02em;
@@ -745,55 +747,27 @@
   </div>
 </section>
 
-<!-- LIVE JEVA DEMO -->
-<section class="demo-section">
+<!-- LIVE JEVA DEMO: the voice engine runs in Satyajitdutta/jeva-voice (Railway) -->
+<section class="demo-section" id="talk">
   <div class="demo-inner">
     <div class="demo-left reveal">
       <span class="section-tag">Live Demo</span>
-      <h2 class="section-title">Talk to JEVA.<br>Right now.<br><em style="font-style:italic;color:var(--teal)">For real.</em></h2>
+      <h2 class="section-title">Talk to JEVA.<br>Right now.<br><em style="font-style:italic;color:var(--teal)">Out loud.</em></h2>
       <p class="section-body" style="margin-bottom:28px;">
-        This is not a scripted chatbot. JEVA is live — powered by real AI. Ask it anything about Pithonix.ai, how it handles enterprise sales, what it would say to your first client, or how it feels emotions during a call.
+        Press Start talking and speak in English, Hindi or Telugu. Interrupt it, or change the language halfway through.
       </p>
-      <div class="quick-prompts">
-        <button class="qp-btn" onclick="sendQuick('What is JEVA and what makes it different from other AI tools?')">What is JEVA?</button>
-        <button class="qp-btn" onclick="sendQuick('How does JEVA handle an objection like — we already have a CRM?')">Handle an objection</button>
-        <button class="qp-btn" onclick="sendQuick('Give me a sample opening call script JEVA would use for a healthcare CTO')">Sample call script</button>
-        <button class="qp-btn" onclick="sendQuick('How does JEVA detect and respond to emotions during a live call?')">Emotion detection</button>
-        <button class="qp-btn" onclick="sendQuick('What industries is JEVA best suited for?')">Best industries</button>
-        <button class="qp-btn" onclick="sendQuick('How is Pithonix.ai different from Salesforce or SAP?')">vs Salesforce / SAP</button>
-      </div>
-      <p class="demo-disclaimer">
-        * JEVA is responding as your enterprise voice agent. Every answer reflects real Pithonix.ai positioning, product knowledge, and the JEET Framework philosophy.
+      <p class="section-body" style="margin-bottom:12px;">Things to try:</p>
+      <ul class="try-list">
+        <li>"What can you do today, and what can't you do yet?"</li>
+        <li>"Play a receptionist at a clinic and book me in."</li>
+        <li>"Pithonix ke baare mein batao."</li>
+      </ul>
+      <p class="demo-disclaimer" style="color:rgba(240,242,245,0.7);font-size:13px;">
+        Headphones and a quiet room work best. This is an early version: it can talk with you, but it does not yet make calls or send messages.
       </p>
     </div>
     <div class="reveal">
-      <div class="demo-phone">
-        <div class="phone-bar">
-          <div class="phone-avatar">🎙</div>
-          <div class="phone-info">
-            <div class="phone-name">JEVA — Pithonix.ai</div>
-            <div class="phone-status" id="jeva-status">● Ready · Sarvam AI Voice</div>
-          </div>
-          <div class="phone-wave idle" id="phone-wave">
-            <span></span><span></span><span></span><span></span><span></span>
-          </div>
-        </div>
-        <div class="chat-area" id="chat-area">
-          <div class="msg jeva">
-            <div class="msg-avatar">🎙</div>
-            <div>
-              <div class="msg-bubble">
-                Hello! I'm JEVA — Pithonix.ai's autonomous enterprise voice intelligence. I can tell you about our platform, demonstrate how I handle real sales conversations, or show you exactly what I'd say to your first enterprise client. What would you like to explore?
-              </div>
-              <button class="speak-btn" onclick="speakText('Hello! I am JEVA — Pithonix dot AI autonomous enterprise voice intelligence. I can tell you about our platform, demonstrate how I handle real sales conversations, or show you exactly what I would say to your first enterprise client. What would you like to explore?', this)">🔊 Speak</button>
-            </div>
-          </div>
-        </div>
-        <div class="chat-input-row">
-          <input class="chat-input" id="chat-input" placeholder="Ask JEVA anything..." onkeydown="if(event.key==='Enter') sendMessage()">
-          <button class="chat-send" id="send-btn" onclick="sendMessage()">➤</button>
-        </div>
-      </div>
+      <iframe class="jeva-frame" title="Talk to JEVA" src="https://jeva-voice-production.up.railway.app/embed" allow="microphone; autoplay" loading="lazy"></iframe>
     </div>
   </div>
 </section>
@@ -1051,182 +1025,6 @@ const obs = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.12 });
 reveals.forEach(r => obs.observe(r));
-
-// ── JEVA LIVE DEMO ──
-
-// Chat state
-// ── SARVAM TTS ──
-let speakingBtn = null;
-let currentAudio = null;
-
-async function speakText(text, btn) {
-  // Stop currently playing audio
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio = null;
-    if (speakingBtn) {
-      speakingBtn.textContent = '🔊 Speak';
-      speakingBtn.classList.remove('playing');
-    }
-    if (speakingBtn === btn) { speakingBtn = null; return; }
-  }
-
-  btn.textContent = '⏳ Loading...';
-  btn.classList.add('loading');
-  speakingBtn = btn;
-
-  try {
-    const res = await fetch('/api/speak', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text })
-    });
-
-    const data = await res.json();
-    if (!data.audio) throw new Error(data.error || 'No audio');
-
-    const binary = atob(data.audio);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    const mimeType = data.format === 'mp3' ? 'audio/mpeg' : 'audio/wav';
-    const blob = new Blob([bytes], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-
-    currentAudio = new Audio(url);
-    btn.textContent = '🔊 Speaking...';
-    btn.classList.remove('loading');
-    btn.classList.add('playing');
-
-    currentAudio.play();
-    currentAudio.onended = () => {
-      btn.textContent = '🔊 Speak';
-      btn.classList.remove('playing');
-      currentAudio = null; speakingBtn = null;
-      URL.revokeObjectURL(url);
-    };
-  } catch(e) {
-    console.error('Speak error:', e);
-    btn.textContent = '🔊 Speak';
-    btn.classList.remove('loading', 'playing');
-    speakingBtn = null;
-  }
-}
-
-
-let msgCounter = 0;
-let chatHistory = [];
-
-function addMessage(role, text) {
-  const area = document.getElementById('chat-area');
-  const div = document.createElement('div');
-  div.className = 'msg ' + (role === 'jeva' ? 'jeva' : 'user');
-
-  if (role === 'jeva') {
-    const id = 'speak-' + (++msgCounter);
-    div.innerHTML = `
-      <div class="msg-avatar">🎙</div>
-      <div>
-        <div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>
-        <button class="speak-btn" id="${id}" onclick="speakText(this.dataset.text, this)">🔊 Speak</button>
-      </div>`;
-    // Store full text in dataset after render
-    setTimeout(() => {
-      const btn = document.getElementById(id);
-      if (btn) btn.dataset.text = text;
-    }, 0);
-  } else {
-    div.innerHTML = `<div class="msg-bubble">${text}</div>`;
-  }
-
-  area.appendChild(div);
-  area.scrollTop = area.scrollHeight;
-}
-
-function showTyping() {
-  const area = document.getElementById('chat-area');
-  const div = document.createElement('div');
-  div.className = 'msg jeva'; div.id = 'typing-indicator';
-  div.innerHTML = `<div class="msg-avatar">🎙</div><div class="typing-bubble"><span></span><span></span><span></span></div>`;
-  area.appendChild(div); area.scrollTop = area.scrollHeight;
-}
-
-function removeTyping() {
-  const t = document.getElementById('typing-indicator');
-  if (t) t.remove();
-}
-
-function setJevaState(active) {
-  const wave = document.getElementById('phone-wave');
-  const status = document.getElementById('jeva-status');
-  const btn = document.getElementById('send-btn');
-  if (active) {
-    wave.classList.remove('idle');
-    status.textContent = '● Speaking...';
-    btn.disabled = true;
-  } else {
-    wave.classList.add('idle');
-    status.textContent = '● Ready · Sarvam AI Voice';
-    btn.disabled = false;
-  }
-}
-
-async function callJEVA(userMessage) {
-  chatHistory.push({ role: 'user', content: userMessage });
-  setJevaState(true); showTyping();
-  try {
-    const res = await fetch('/api/jeva', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: chatHistory })
-    });
-    const data = await res.json();
-
-    // Rate limit hit
-    if (res.status === 429) {
-      removeTyping();
-      addMessage('jeva', "You've explored 10 messages with me — that's the demo limit. To continue the conversation and see JEVA in full action, join the waitlist below. We'll personally reach out within 24 hours. 🙏");
-      // Smooth scroll to waitlist
-      setTimeout(() => document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' }), 1500);
-      setJevaState(false);
-      return;
-    }
-
-    const reply = data?.reply;
-    if (!reply) throw new Error('empty');
-    chatHistory.push({ role: 'assistant', content: reply });
-    removeTyping();
-    addMessage('jeva', reply);
-
-    // Show remaining count subtly after 7 messages
-    if (data.remaining <= 3 && data.remaining > 0) {
-      const area = document.getElementById('chat-area');
-      const note = document.createElement('div');
-      note.style.cssText = 'text-align:center;font-size:11px;color:rgba(0,229,200,0.4);padding:4px 0;font-family:var(--font-body);';
-      note.textContent = `${data.remaining} demo message${data.remaining > 1 ? 's' : ''} remaining`;
-      area.appendChild(note);
-      area.scrollTop = area.scrollHeight;
-    }
-
-  } catch(e) {
-    removeTyping();
-    addMessage('jeva', "I'm having a brief connection issue — please try again in a moment.");
-  }
-  setJevaState(false);
-}
-
-function sendMessage() {
-  const input = document.getElementById('chat-input');
-  const text = input.value.trim();
-  if (!text) return;
-  input.value = '';
-  addMessage('user', text);
-  callJEVA(text);
-}
-
-function sendQuick(text) {
-  addMessage('user', text);
-  callJEVA(text);
-}
 
 // Hero waitlist — simple mailto fallback
 function handleWaitlist(e, successId) {
