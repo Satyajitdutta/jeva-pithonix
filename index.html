@@ -228,7 +228,7 @@
   /* HOW IT WORKS */
   .how-grid {
     max-width: 1100px; margin: 70px auto 0;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    display: grid; grid-template-columns: repeat(3, 1fr);
     gap: 2px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
   }
   .how-step {
@@ -588,6 +588,12 @@
     .how-grid { grid-template-columns: 1fr; }
     .quote-box { padding: 40px 28px; }
   }
+  .stat-num, .how-step h3 { font-variant-numeric: lining-nums; }
+  @media (max-width: 600px) {
+    .cta-block { width: 100%; }
+    .waitlist-form input { min-width: 0; width: auto; flex: 1; padding-left: 16px; padding-right: 8px; }
+    .waitlist-form button { padding-left: 16px; padding-right: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -608,7 +614,7 @@
   <h1>Meet <em>JEVA.</em><br>Your Enterprise<br>Speaks Now.</h1>
   <p class="hero-sub">Just-in-time Enterprise Voice Agent</p>
   <p class="hero-desc">
-    JEVA talks with your customers in English and ten Indian languages, answers their questions, and understands when they switch language.
+    JEVA is a voice agent that speaks English and ten Indian languages. Ask it a question, interrupt it, or change the language in the middle of the call.
   </p>
 
   <div class="wave-container">
@@ -622,125 +628,61 @@
       <button type="submit">Get Early Access</button>
     </form>
     <p class="cta-note" id="hero-success"></p>
-    <p class="cta-note">Join <strong>enterprise leaders</strong> already on the waitlist. Free during beta.</p>
+    <p class="cta-note">Join the <strong>early access list</strong>. Free during beta. Or <a href="#talk" style="color:var(--teal)">talk to JEVA now</a>.</p>
   </div>
 </section>
 
 <div class="stats-bar reveal">
   <div class="stat">
-    <span class="stat-num">&lt;500ms</span>
-    <span class="stat-label">Response Latency</span>
+    <span class="stat-num">11</span>
+    <span class="stat-label">Languages</span>
   </div>
   <div class="stat">
-    <span class="stat-num">24/7</span>
-    <span class="stat-label">Autonomous Operation</span>
+    <span class="stat-num">3 min</span>
+    <span class="stat-label">Free Demo Call</span>
   </div>
   <div class="stat">
-    <span class="stat-num">8</span>
-    <span class="stat-label">Conversation States</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">5+</span>
-    <span class="stat-label">Languages Supported</span>
+    <span class="stat-num">0</span>
+    <span class="stat-label">Sign-ups To Try It</span>
   </div>
 </div>
 
-<section>
+<section id="today">
   <div class="center reveal">
-    <span class="section-tag">How It Works</span>
-    <h2 class="section-title">One AI. The Complete<br>Sales Conversation.</h2>
-    <p class="section-body">JEVA doesn't wait for instructions. It researches, calls, listens, adapts, and acts — before, during, and after every conversation.</p>
+    <span class="section-tag">Working Now</span>
+    <h2 class="section-title">What JEVA does today.</h2>
+    <p class="section-body">You can try all of this yourself in the live demo on this page.</p>
   </div>
   <div class="how-grid reveal">
     <div class="how-step" data-step="01">
-      <div class="step-icon">🔍</div>
-      <h3>Pre-Call Intelligence</h3>
-      <p>Before dialing, JEVA researches the prospect — their company, recent news, tech stack, and pain points — and builds a personalised conversation strategy.</p>
+      <div class="step-icon">🌐</div>
+      <h3>Speaks 11 languages</h3>
+      <p>English, Hindi, Telugu, Bengali, Marathi, Odia, Tamil, Kannada, Malayalam, Gujarati and Punjabi.</p>
     </div>
     <div class="how-step" data-step="02">
-      <div class="step-icon">📞</div>
-      <h3>Autonomous Initiation</h3>
-      <p>JEVA dials automatically when triggered — new CRM lead, email opened, card form submitted — and opens with a personalised, curiosity-driven introduction.</p>
+      <div class="step-icon">✋</div>
+      <h3>Lets you interrupt</h3>
+      <p>Speak while JEVA is talking. It stops, listens, and answers your new point.</p>
     </div>
     <div class="how-step" data-step="03">
-      <div class="step-icon">🧠</div>
-      <h3>Intelligent Discovery</h3>
-      <p>It asks the right questions, listens deeply, and understands intent. It presents Pithonix.ai's vision, products, and ideas — holding a real two-way conversation.</p>
+      <div class="step-icon">🔄</div>
+      <h3>Changes language mid-call</h3>
+      <p>Pick another language during the call. JEVA switches and carries on from where you were.</p>
     </div>
     <div class="how-step" data-step="04">
-      <div class="step-icon">💡</div>
-      <h3>Emotional Adaptation</h3>
-      <p>JEVA reads tone, pace, and sentiment every 2 seconds. If the prospect is hesitant, it slows down. If they're excited, it accelerates. Always in sync.</p>
+      <div class="step-icon">🎭</div>
+      <h3>Plays a role</h3>
+      <p>Ask it to be a receptionist at a clinic and see how a real conversation could go.</p>
     </div>
     <div class="how-step" data-step="05">
-      <div class="step-icon">📋</div>
-      <h3>Detail Capture</h3>
-      <p>Every detail — budget signals, decision-makers, tech stack, pain points — is captured naturally and written to your CRM the moment the call ends.</p>
+      <div class="step-icon">💬</div>
+      <h3>Keeps it short</h3>
+      <p>One or two sentences at a time, one question at a time, the way people talk.</p>
     </div>
     <div class="how-step" data-step="06">
-      <div class="step-icon">⚡</div>
-      <h3>Instant Follow-Up</h3>
-      <p>Within 3 minutes, a personalised email and WhatsApp message go out. A meeting is booked. Your team receives a full pre-meeting brief. Done.</p>
-    </div>
-  </div>
-</section>
-
-<section class="emotion-section">
-  <div class="emotion-inner">
-    <div class="reveal">
-      <span class="section-tag">Emotional Intelligence</span>
-      <h2 class="section-title">JEVA doesn't<br>just listen.<br>It <em style="font-style:italic;color:var(--teal)">feels</em>.</h2>
-      <p class="section-body" style="margin-bottom:28px;">
-        Every 2 seconds, JEVA updates its emotional map of the client — tone, pitch, pace, pauses, and verbal cues. It shifts modes in real time: Exploratory, Empathetic, Energizing, or De-escalation.
-      </p>
-      <div class="emotion-tags">
-        <span class="etag positive">● Curious</span>
-        <span class="etag positive">● Enthusiastic</span>
-        <span class="etag neutral">● Evaluating</span>
-        <span class="etag neutral">● Hesitant</span>
-        <span class="etag alert">⚠ Frustrated</span>
-        <span class="etag alert">⚠ Disengaging</span>
-      </div>
-    </div>
-    <div class="emotion-viz reveal">
-      <div class="emotion-ring r1"></div>
-      <div class="emotion-ring r2"></div>
-      <div class="emotion-ring r3"></div>
-      <div class="emotion-center">🎙</div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="center reveal">
-    <span class="section-tag">Capabilities</span>
-    <h2 class="section-title">Everything a Top Salesperson<br>Does. Multiplied by ∞.</h2>
-  </div>
-  <div class="features-layout reveal">
-    <div class="feat-card">
-      <span class="feat-icon">🌐</span>
-      <h3>Multilingual & Culturally Intelligent</h3>
-      <p>English, Hindi, Arabic, Telugu and more. JEVA adapts to cultural communication styles — Indian hierarchy, Middle Eastern relationship-building, and beyond.</p>
-    </div>
-    <div class="feat-card">
-      <span class="feat-icon">🧬</span>
-      <h3>Full-Duplex Conversation</h3>
-      <p>JEVA listens while it speaks. It handles interruptions naturally. No robotic pauses. No talking over the client. Sub-500ms response latency — pure conversation.</p>
-    </div>
-    <div class="feat-card">
-      <span class="feat-icon">🕰</span>
-      <h3>3-Layer Memory Architecture</h3>
-      <p>In-call memory holds context through the conversation. Cross-call memory means JEVA never asks a question it already knows the answer to.</p>
-    </div>
-    <div class="feat-card">
-      <span class="feat-icon">🔗</span>
-      <h3>Deep Stack Integration</h3>
-      <p>Connects to Make.com, Microsoft Outlook, CRM, WhatsApp Business, and Microsoft Bookings. Every action is automated. Zero manual data entry ever.</p>
-    </div>
-    <div class="feat-card wide">
-      <span class="feat-icon">🛡</span>
-      <h3>Bounded Autonomy — Ethical AI by Design</h3>
-      <p>JEVA knows its limits. It escalates to your human team when needed. It never makes pricing commitments, never pretends to be human when asked, and always captures client consent. Built on Pithonix.ai's ethical AI-first philosophy — radical transparency as a competitive advantage.</p>
+      <div class="step-icon">🛡</div>
+      <h3>Says it is an AI</h3>
+      <p>JEVA does not pretend to be human, and it is built to tell you when it does not know something.</p>
     </div>
   </div>
 </section>
@@ -770,12 +712,52 @@
   </div>
 </section>
 
+<section id="next">
+  <div class="center reveal">
+    <span class="section-tag">Coming Next</span>
+    <h2 class="section-title">What we are building next.</h2>
+    <p class="section-body">These are not ready yet. We are looking for partners to build them with us.</p>
+  </div>
+  <div class="how-grid reveal">
+    <div class="how-step" data-step="01">
+      <div class="step-icon">📞</div>
+      <h3>Phone calls</h3>
+      <p>Making and answering real calls on a phone number.</p>
+    </div>
+    <div class="how-step" data-step="02">
+      <div class="step-icon">✉️</div>
+      <h3>Follow-up messages</h3>
+      <p>Sending an email or WhatsApp message after the call, and booking the meeting.</p>
+    </div>
+    <div class="how-step" data-step="03">
+      <div class="step-icon">📋</div>
+      <h3>CRM entry</h3>
+      <p>Writing the details of each call into your customer records.</p>
+    </div>
+    <div class="how-step" data-step="04">
+      <div class="step-icon">💡</div>
+      <h3>Reading emotions</h3>
+      <p>Noticing when a caller is hesitant or frustrated, and changing its tone.</p>
+    </div>
+    <div class="how-step" data-step="05">
+      <div class="step-icon">🕰</div>
+      <h3>Remembering past calls</h3>
+      <p>Knowing what a caller said last time, so they do not have to repeat it.</p>
+    </div>
+    <div class="how-step" data-step="06">
+      <div class="step-icon">🤝</div>
+      <h3>Handing over to your team</h3>
+      <p>Passing the call to a person when one is needed.</p>
+    </div>
+  </div>
+</section>
+
 <section class="quote-section reveal">
   <div class="quote-box">
     <p class="quote-text">
       "We built Pithonix.ai on a single belief — that every enterprise deserves an AI layer that doesn't just automate, but truly understands. JEVA is what that belief sounds like."
     </p>
-    <p class="quote-author">— <strong>Satyajit Dutta (Jeet)</strong>, Founder & CEO, Pithonix.ai</p>
+    <p class="quote-author">— <strong>Satyajit V Dutta</strong>, Founder & CEO, Pithonix.ai</p>
   </div>
 </section>
 
